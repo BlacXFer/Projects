@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap');
+
+:root{
+  --vino:#800000;
+  --dorado:#d4af37;
+  --papel:#fdfaf1;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(180deg,#fdeef2,#ffffff);
+  overflow-y:auto;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 20px;
+}
+
+.card{
+  background:var(--papel);
+  border-radius:30px;
+  padding:60px;
+  max-width:900px;
+  width:100%;
+  box-shadow:0 30px 60px rgba(0,0,0,.2);
+  animation:fadeUp .8s ease;
+}
+
+h1,h2{
+  font-family:'Great Vibes',cursive;
+  color:var(--vino);
+  text-align:center;
+}
+
+h1{ font-size:4rem; }
+h2{ font-size:3.2rem; }
+
+p{
+  font-size:1.2rem;
+  line-height:1.9;
+  color:#3e342c;
+  text-align:justify;
+  margin-top:25px;
+}
+
+/* BOTÓN */
+.btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:16px 40px;
+  background:linear-gradient(135deg,#800000,#a00000);
+  color:white;
+  border:none;
+  border-radius:999px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.35s;
+  text-decoration:none;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.btn.secondary{
+  background:transparent;
+  color:var(--vino);
+  border:2px solid var(--vino);
+  margin-left:15px;
+}
+
+.btn.secondary:hover{
+  background:var(--vino);
+  color:white;
+}
+
+
+/* ANIMACIONES */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:none}
+}
+
+/* TEXTO ESCRITURA */
+.type span{
+  opacity:0;
+  animation:type .05s forwards;
+}
+
+@keyframes type{
+  to{opacity:1}
+}
+
+/* CORAZONES */
+.heart{
+  position:fixed;
+  bottom:-30px;
+  font-size:22px;
+  animation:float 7s linear infinite;
+  opacity:.7;
+}
+
+@keyframes float{
+  from{transform:translateY(0) scale(.8)}
+  to{transform:translateY(-120vh) scale(1.4);opacity:0}
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .card{ padding:35px 25px; }
+  h1{ font-size:3rem; }
+  h2{ font-size:2.4rem; }
+  p{ font-size:1.05rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BIENVENIDA -->
+<section id="welcome">
+  <div class="card">
+    <h1>Hola, Mi Amor ❤️</h1>
+    <p class="type" id="text1">
+      Hoy cumplimos un mes juntitos, y quería darte un detalle un 
+      poco diferente. Una de las tantas formas en las que puedo usar 
+      la programación, es para transmitirte mi amor. 
+    </p>
+    <button class="btn" onclick="goTo('letter')">Continuar 💌</button>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="letter">
+  <div class="card">
+    <h2>Nuestra Historia</h2>
+    <p class="type" id="text2">
+      Este primer mes contigo ha sido una colección de momentos inesperados que, sin darme cuenta, se volvieron inolvidables. Sonrisas, palabras, silencios… y esa forma tan tuya de hacerme sentir feliz.
+
+Te convertiste en mi persona favorita en el mundo, en mi lugar seguro. Cada día recuerdo aquel abrazo que me diste la segunda vez que salimos; un gesto sencillo, pero que para mi significó el incio de algo muy especial. Ese abrazo despertó tantas cosas bonitas en mí que fue justo ahí cuando supe que quería estar a tu lado, que eras la persona de la que quería enamorarme y con quien quería compartir mi vida.
+
+No sé qué nos depare el futuro, pero sí sé que quiero seguir escribiéndolo contigo, paso a paso.
+    </p>
+    <button class="btn" onclick="goTo('song')">Tengo algo más para ti 🎶</button>
+<button class="btn secondary" onclick="goTo('welcome')">Volver ↩</button>
+  </div>
+</section>
+
+<!-- CANCIÓN -->
+<section id="song">
+  <div class="card">
+    <h2>Esta canción es para ti 💖</h2>
+    <p class="type" id="text3">
+      Hace dias te dije que te dedicaria una canción.
+      Bueno, aqui está. Estaba esoperando el momento justo para hacerlo,
+      y me parece que ahora es buen momento. Quiero que sepas que ha sido 
+      una de mis canciones favoritas de toda la vida, y ahora que estoy contigo
+      ha adquirido un significado mucho mas fuerte para mi. Espero te guste, porque es
+      lo que siento por ti.
+    </p>
+    <a class="btn" target="_blank"
+   href="https://www.youtube.com/watch?v=KSo3C8HxtKk">
+   Para ti mi amor :)
+</a>
+<button class="btn secondary" onclick="goTo('letter')">Volver ↩</button>
+  </div>
+</section>
+
+<script>
+/* SCROLL SUAVE */
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* TEXTO LETRA POR LETRA */
+document.querySelectorAll('.type').forEach(el=>{
+  const text=el.innerHTML;
+  el.innerHTML='';
+  [...text].forEach((char,i)=>{
+    const span=document.createElement('span');
+    span.textContent=char;
+    span.style.animationDelay=`${i*0.03}s`;
+    el.appendChild(span);
+  });
+});
+
+/* CORAZONES */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDuration=(5+Math.random()*3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
